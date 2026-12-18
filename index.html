@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d2c"><title>Dice Theory · Capture Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1825;--panel:#172638;--border:#2b3c50;--text:#eaf1f8;--muted:#a5b6c8;--accent:#69e0c3;--accent2:#99adca;--shadow:0 12px 30px #04091135}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}button,input,a{font:inherit}header{display:flex;align-items:center;justify-content:space-between;padding:18px max(22px,calc((100vw - 1200px)/2));border-bottom:1px solid var(--border);background:#101d2c}.brand{display:flex;gap:12px;align-items:center}.logo{background:var(--accent);color:#142736;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;font-size:32px;line-height:1}h1,h2,h3,h4,p{margin:0}h1{font-size:21px;letter-spacing:-.7px}.brand p,.version{font-size:12px;color:var(--muted)}main{max-width:1240px;margin:auto;padding:28px 20px 10px}.intro{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.intro h2{font-size:29px;letter-spacing:-1px;margin-bottom:4px}.intro p,.note{font-size:13px;color:var(--muted)}.status,.tag{font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:8px;padding:6px 9px;white-space:nowrap}.status.active{color:var(--accent);border-color:#38695d}.status.recording{color:#ffb1b1;border-color:#985252}.workspace{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:18px;box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}h3{font-size:16px}h4{font-size:13px}.mono{font-variant-numeric:tabular-nums;color:var(--accent)}.video-wrap{position:relative;background:#0a111c;border-radius:10px;overflow:hidden;aspect-ratio:16/10;display:grid;place-items:center;border:1px solid #26384a}.video-wrap video{width:100%;height:100%;object-fit:contain;display:block}.video-wrap #video-placeholder{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:8px;color:var(--muted);text-align:center;padding:12px}.camera-symbol{font-size:38px;color:var(--accent2)}[hidden]{display:none!important}.video-wrap small{font-size:12px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.controls.secondary{margin-top:8px}button,.file-button{touch-action:manipulation;cursor:pointer;background:#223447;color:var(--text);border:1px solid #3c5167;border-radius:9px;padding:9px 13px;font-size:13px;font-weight:600;min-height:42px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.primary{background:var(--accent);color:#0e2824;border-color:var(--accent)}button:disabled,.unavailable{opacity:.42;pointer-events:none;cursor:default}input[type=file]{position:absolute;width:1px;height:1px;opacity:0}.file-button:focus-within,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.note{margin-top:10px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.metrics>div{background:#101e2c;border:1px solid #25384a;border-radius:9px;padding:10px;display:grid;gap:2px}.metrics label{font-size:11px;color:var(--muted)}.metrics strong{font-size:26px;font-variant-numeric:tabular-nums}.metrics small{font-size:10px;color:var(--muted)}canvas{display:block;width:100%;height:110px;background:#0a1422;border-radius:8px}.axis{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);padding:3px 4px 6px}.threshold{margin:12px 0}.threshold label{font-size:12px;display:flex;justify-content:space-between}.threshold input{width:100%;accent-color:var(--accent);margin:7px 0}.threshold small{font-size:11px;color:var(--muted);display:block}.timeline{margin:12px 0}.event-list{max-height:90px;overflow:auto;min-height:32px;color:var(--muted);font-size:12px;padding:8px;background:#111f2e;border-radius:8px;font-variant-numeric:tabular-nums}.lower{margin-top:16px;grid-template-columns:1fr 1fr}.faces,.result-buttons{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}.face{display:flex;flex-direction:column;align-items:center;background:#101e2c;padding:7px 3px;border-radius:8px;border:1px solid #2b3d51;font-variant-numeric:tabular-nums;font-size:10px;color:var(--muted)}.face span{font-size:28px;line-height:1.25;color:var(--text)}.result-buttons button{font-size:25px;padding:4px;line-height:1}.result-buttons button.selected{background:var(--accent);color:#142736}.guide{margin-top:16px;font-size:13px}.guide summary{cursor:pointer;font-weight:600}.guide ol{padding-left:20px;margin-bottom:0;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 0}#resultExport{margin-top:10px}@media(max-width:850px){.workspace{grid-template-columns:1fr}.intro{align-items:flex-start}.intro h2{font-size:24px}.status{max-width:130px;white-space:normal}.panel{padding:14px}}@media(max-width:420px){main{padding:16px 10px}.intro{display:block}.status{display:inline-block;margin-top:9px}.faces,.result-buttons{gap:4px}.face span{font-size:23px}.controls{gap:6px}button,.file-button{padding:8px 10px;font-size:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo" aria-hidden="true">⚄</div><div><h1>Dice Theory</h1><p>Capture Lab</p></div></div><div class="version">Version 1.0</div></header>
+<main>
+<div class="intro"><section><h2>Record an experiment</h2><p>Capture the shake before revealing the die. Compare measured evidence with the observed result.</p></section><div id="status" class="status" role="status">Camera off</div></div>
+<div class="workspace">
+<section class="panel video-panel"><div class="panel-head"><h3>Camera &amp; recording</h3><span id="timer" class="mono">00:00</span></div>
+<div class="video-wrap"><video id="video" playsinline muted></video><div id="video-placeholder"><div class="camera-symbol" aria-hidden="true">▣</div><strong>Connect the camera</strong><small>Use the iPad's rear camera and microphone.</small></div></div>
+<div class="controls"><button id="enable" class="primary">Enable camera</button><button id="record" disabled>Start recording</button><button id="stop" disabled>Stop &amp; review</button><button id="release" disabled>Turn camera off</button></div>
+<div class="controls secondary"><label class="file-button">Open video<input id="file" type="file" accept="video/*"></label><a id="download" class="file-button unavailable" aria-disabled="true">Save recording</a></div>
+<p id="videoNote" class="note">Camera and microphone access requires permission. Recordings stay in your browser until you save them.</p></section>
+<section class="panel analysis-panel"><div class="panel-head"><h3>Signal analysis</h3><span id="audioState" class="tag">Not measuring</span></div><div class="metrics"><div><label>Peak level</label><strong id="peak">—</strong><small>Relative amplitude</small></div><div><label>Candidate impacts</label><strong id="hits">—</strong><small>Not verified collisions</small></div></div>
+<canvas id="wave" aria-label="Live microphone waveform" width="800" height="220"></canvas><div class="axis"><span>−</span><span>Live microphone signal</span><span>+</span></div>
+<div class="threshold"><label for="threshold">Peak detection threshold <output id="thresholdValue">0.24</output></label><input id="threshold" type="range" min="0.05" max="0.9" step="0.01" value="0.24"><small>Adjust during calibration. Peaks may include other sounds; this does not detect the die's face.</small></div>
+<div class="timeline"><h4>Candidate impact times</h4><div id="events" class="event-list">No recording yet.</div></div><button id="export" disabled>Export audio measurements (CSV)</button></section>
+</div>
+<div class="workspace lower"><section class="panel"><div class="panel-head"><h3>Outcome baseline</h3><span class="tag">Fair die</span></div><p class="note">Theoretical probabilities before using any sensor evidence.</p><div id="faces" class="faces" aria-label="Each face has a baseline probability of approximately 16.7 percent"></div><p class="note">A physics-based predictor and 3D reconstruction are not implemented in Version 1.</p></section>
+<section class="panel"><div class="panel-head"><h3>Record the observed result</h3></div><p class="note">Stop recording before lifting the cup. Then enter the observed face. This is a label, not a prediction.</p><div class="result-buttons" id="resultButtons"></div><p id="resultNote" class="note" aria-live="polite">No trial recorded.</p><button id="resultExport" disabled>Export trial record (JSON)</button></section></div>
+<details class="panel guide"><summary>Experiment procedure</summary><ol><li>Place your die under the cup. Keep lighting and camera position consistent.</li><li>Enable the camera, start recording, and shake the cup.</li><li>Stop recording before revealing the result.</li><li>Review and save the video. Enter the actual face and export the trial record.</li><li>Calibrate audio thresholds with known impacts before interpreting candidate counts.</li></ol></details>
+<footer>Research prototype · No validated dice prediction yet</footer></main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const video=$('video'), canvas=$('wave'), ctx=canvas.getContext('2d');
+const symbols=['⚀','⚁','⚂','⚃','⚄','⚅'];
+let stream=null, audioContext=null, analyser=null, audioSamples=null, animation=0, recorder=null, recording=false, stopping=false, startedAt=0, chunks=[], impacts=[], lastImpact=-Infinity, above=false, currentTrial=null, clipURL=null, clipBlob=null, activeThreshold=.24, maxSample=0, lastDisplay=0, timerInterval=0;
+const setStatus=(message,kind='')=>{ $('status').textContent=message; $('status').className='status '+kind; };
+const setNote=message=>{$('videoNote').textContent=message;};
+const formatTime=seconds=>String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(Math.floor(seconds%60)).padStart(2,'0');
+function draw(samples){
+  const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#0a1422';ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle='#25384a';ctx.lineWidth=1;
+  for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(0,h*i/5);ctx.lineTo(w,h*i/5);ctx.stroke();}
+  for(let i=1;i<10;i++){ctx.beginPath();ctx.moveTo(w*i/10,0);ctx.lineTo(w*i/10,h);ctx.stroke();}
+  ctx.strokeStyle='#69e0c3';ctx.lineWidth=2;ctx.beginPath();
+  if(samples){for(let i=0;i<samples.length;i++){const x=i*w/(samples.length-1),y=h/2-(samples[i]/128-1)*h*.47;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}}
+  else{ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);}ctx.stroke();
+}
+function refreshEvents(){
+  $('hits').textContent=String(impacts.length);
+  $('events').textContent=impacts.length ? impacts.slice(-50).map(e=>`${e.seconds.toFixed(3)}s`).join(' · ') : 'No candidate impacts detected.';
+}
+function tick(now){
+  if(!analyser)return;
+  analyser.getByteTimeDomainData(audioSamples);draw(audioSamples);
+  let peak=0;for(const value of audioSamples)peak=Math.max(peak,Math.abs(value-128)/128);
+  $('peak').textContent=peak.toFixed(2);
+  if(recording){
+    const t=(now-startedAt)/1000;maxSample=Math.max(maxSample,peak);
+    // Coarse foreground, animation-frame-based peak detector, not a calibrated impact sensor.
+    if(peak>=activeThreshold&&!above&&t-lastImpact>=.08){impacts.push({seconds:Math.max(0,t),peak});lastImpact=t;refreshEvents();}
+    if(peak>=activeThreshold)above=true;else if(peak<activeThreshold*.65)above=false;
+    if(now-lastDisplay>100){$('timer').textContent=formatTime(t);lastDisplay=now;}
+  }
+  animation=requestAnimationFrame(tick);
+}
+function setClip(blob){
+  if(clipURL)URL.revokeObjectURL(clipURL);
+  clipBlob=blob;clipURL=URL.createObjectURL(blob);
+  video.srcObject=null;video.autoplay=false;video.src=clipURL;video.controls=true;video.muted=false;video.preload='metadata';
+  $('video-placeholder').hidden=true;
+  const ext=blob.type.includes('mp4')?'mp4':blob.type.includes('webm')?'webm':(blob.name?.split('.').pop()||'video');
+  const a=$('download');a.href=clipURL;a.download=(currentTrial?.id||'dice-theory-clip')+'.'+ext;a.classList.remove('unavailable');a.removeAttribute('aria-disabled');
+}
+function clearClip(){
+  if(clipURL)URL.revokeObjectURL(clipURL);clipBlob=null;clipURL=null;video.removeAttribute('src');
+  const a=$('download');a.removeAttribute('href');a.classList.add('unavailable');a.setAttribute('aria-disabled','true');
+}
+function teardown(){
+  cancelAnimationFrame(animation);animation=0;clearInterval(timerInterval);timerInterval=0;analyser=null;audioSamples=null;
+  if(audioContext){audioContext.close().catch(()=>{});audioContext=null;}
+  if(stream){for(const track of stream.getTracks())track.stop();stream=null;}
+  video.srcObject=null;$('audioState').textContent='Not measuring';
+  $('enable').disabled=false;$('record').disabled=true;$('release').disabled=true;$('stop').disabled=true;$('file').disabled=false;
+}
+function resetTrial(){
+  currentTrial=null;impacts=[];maxSample=0;$('timer').textContent='00:00';$('hits').textContent='—';$('peak').textContent='—';$('events').textContent='No recording yet.';$('export').disabled=true;$('resultExport').disabled=true;$('resultNote').textContent='No trial recorded.';for(const b of $('resultButtons').children){b.disabled=true;b.classList.remove('selected');b.setAttribute('aria-pressed','false');}draw(null);
+}
+async function enableCamera(){
+  if(recording||stopping)return;
+  if(!navigator.mediaDevices?.getUserMedia){setStatus('Camera unavailable');setNote('Open this site in a top-level HTTPS Safari tab.');return;}
+  $('enable').disabled=true;$('file').disabled=true;setStatus('Requesting permission…');
+  try{
+    const AudioCtor=window.AudioContext||window.webkitAudioContext;
+    if(AudioCtor){audioContext=new AudioCtor();await audioContext.resume();}
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    resetTrial();clearClip();video.controls=false;video.muted=true;video.srcObject=stream;video.autoplay=true;await video.play();$('video-placeholder').hidden=true;
+    if(audioContext&&stream.getAudioTracks().length){
+      analyser=audioContext.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=0;audioSamples=new Uint8Array(analyser.fftSize);audioContext.createMediaStreamSource(stream).connect(analyser);animation=requestAnimationFrame(tick);$('audioState').textContent='Microphone live';
+    }else{$('audioState').textContent='Audio analysis unavailable';}
+    setStatus('Camera ready','active');$('release').disabled=false;$('record').disabled=typeof MediaRecorder==='undefined';
+    setNote(typeof MediaRecorder==='undefined'?'This browser cannot record media here. Try a newer Safari version or upload a clip.':'Start recording before shaking. Stop before revealing the die. Keep this page in the foreground.');
+  }catch(error){teardown();setStatus('Cannot connect camera');setNote(`Camera setup failed: ${error.message||error.name}. Check Safari camera and microphone permissions.`);if(!clipURL)$('video-placeholder').hidden=false;}
+}
+function startRecording(){
+  if(!stream||recording||stopping||typeof MediaRecorder==='undefined')return;
+  try{
+    const formats=['video/mp4','video/webm;codecs=vp8,opus','video/webm'];const type=formats.find(v=>MediaRecorder.isTypeSupported?.(v));
+    recorder=type?new MediaRecorder(stream,{mimeType:type}):new MediaRecorder(stream);
+    chunks=[];impacts=[];above=false;lastImpact=-Infinity;maxSample=0;activeThreshold=Number($('threshold').value);
+    recorder.ondataavailable=event=>{if(event.data&&event.data.size)chunks.push(event.data);};
+    recorder.onstop=()=>{
+      const mime=recorder.mimeType||chunks[0]?.type||'video/mp4';const blob=new Blob(chunks,{type:mime});const wasAudioMeasured=!!analyser;
+      if(currentTrial){currentTrial.candidateImpacts=impacts.slice();currentTrial.peakAmplitude=wasAudioMeasured?maxSample:null;currentTrial.audioMeasured=wasAudioMeasured;currentTrial.videoBytes=blob.size;currentTrial.videoMimeType=mime;}
+      teardown();stopping=false;$('threshold').disabled=false;$('timer').textContent=formatTime(currentTrial?.durationSeconds||0);
+      if(blob.size){setClip(blob);setStatus('Recording ready','active');setNote('Save this clip if you want to keep it. Reveal the die and add the observed result.');$('export').disabled=!wasAudioMeasured;$('resultExport').disabled=false;for(const b of $('resultButtons').children)b.disabled=false;$('resultNote').textContent='Choose the observed face below.';}
+      else{setStatus('Recording empty');setNote('No video data was captured. Try a new recording.');resetTrial();$('video-placeholder').hidden=false;}
+      recorder=null;chunks=[];
+    };
+    recorder.onerror=()=>{recording=false;stopping=false;teardown();currentTrial=null;$('threshold').disabled=false;setStatus('Recording failed');setNote('Try recording again, or capture footage with the Camera app.');};
+    recorder.start();startedAt=performance.now();lastDisplay=0;recording=true;timerInterval=setInterval(()=>{if(recording)$('timer').textContent=formatTime((performance.now()-startedAt)/1000);},200);
+    currentTrial={id:'DT-'+new Date().toISOString().replace(/[-:.TZ]/g,'').slice(0,17),startedAt:new Date().toISOString(),threshold:activeThreshold,observedFace:null,durationSeconds:null,method:'Coarse live microphone peak candidates; no prediction'};
+    if(analyser)refreshEvents();else{$('hits').textContent='—';$('events').textContent='Audio analysis unavailable.';}
+    $('threshold').disabled=true;$('record').disabled=true;$('enable').disabled=true;$('release').disabled=true;$('stop').disabled=false;$('file').disabled=true;setStatus('Recording','recording');
+  }catch(error){setStatus('Cannot record');setNote(error.message||'Recording is not supported.');}
+}
+function stopRecording(){
+  if(!recording||!recorder)return;
+  currentTrial.durationSeconds=(performance.now()-startedAt)/1000;recording=false;stopping=true;setStatus('Processing clip…');$('stop').disabled=true;
+  try{recorder.stop();}catch(error){stopping=false;teardown();resetTrial();$('threshold').disabled=false;setStatus('Could not save recording');setNote(error.message);}
+}
+function downloadText(text,name,mime){const url=URL.createObjectURL(new Blob([text],{type:mime}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+$('enable').addEventListener('click',enableCamera);$('record').addEventListener('click',startRecording);$('stop').addEventListener('click',stopRecording);
+$('release').addEventListener('click',()=>{if(recording)return;teardown();draw(null);$('video-placeholder').hidden=false;setStatus('Camera off');$('peak').textContent='—';});
+$('threshold').addEventListener('input',e=>{$('thresholdValue').textContent=Number(e.target.value).toFixed(2);});
+$('file').addEventListener('change',e=>{const file=e.target.files[0];if(!file||recording||stopping)return;teardown();resetTrial();setClip(file);setStatus('Video loaded','active');setNote('Review this video using the playback controls. Analysis of uploaded clips is planned for a later version.');e.target.value='';});
+$('export').addEventListener('click',()=>{if(!currentTrial||!currentTrial.audioMeasured)return;const csv=['trial_id,time_seconds,peak_relative_amplitude,threshold',...currentTrial.candidateImpacts.map(e=>`${currentTrial.id},${e.seconds.toFixed(4)},${e.peak.toFixed(4)},${currentTrial.threshold}`)].join('\n');downloadText(csv,currentTrial.id+'-audio.csv','text/csv');});
+$('resultExport').addEventListener('click',()=>{if(currentTrial)downloadText(JSON.stringify(currentTrial,null,2),currentTrial.id+'.json','application/json');});
+for(let i=0;i<6;i++){
+  const face=document.createElement('div');face.className='face';const icon=document.createElement('span');icon.textContent=symbols[i];face.append(icon,document.createTextNode('16.7%'));$('faces').append(face);
+  const b=document.createElement('button');b.textContent=symbols[i];b.setAttribute('aria-label',`Actual result ${i+1}`);b.setAttribute('aria-pressed','false');b.disabled=true;b.addEventListener('click',()=>{if(!currentTrial)return;currentTrial.observedFace=i+1;for(const other of $('resultButtons').children){other.classList.remove('selected');other.setAttribute('aria-pressed','false');}b.classList.add('selected');b.setAttribute('aria-pressed','true');$('resultNote').textContent=`Observed face: ${i+1}. Export trial record to keep it.`;});$('resultButtons').append(b);
+}
+window.addEventListener('pagehide',()=>{if(stream)for(const track of stream.getTracks())track.stop();});
+draw(null);
+
+</script></body></html>
